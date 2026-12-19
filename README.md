@@ -24,7 +24,7 @@ import { home as homeBold } from 'seadragon-icons/bold-duotone';
 document.querySelector('#home').innerHTML = home;
 ```
 
-An icon's import name is its file name in camelCase: `file-check` is `fileCheck`, `number-5-square` is `number5Square`.
+Import names are the icon names in camelCase. See [Names](#names).
 
 ### Change an icon
 
@@ -93,9 +93,36 @@ An icon in an `<img>` is always black. Use an import, or paste the SVG into the 
 
 ## Names
 
-- **Badges**: `file-add`, `user-lock`, `cart-check`. The badges are add, remove, check, close, alert, up, down, left, right, search, heart, star, bolt and lock.
-- **Off**: `bell-off`, `camera-off`.
-- **Circles and squares**: `letter-a-circle`, `number-5-square`, `euro-circle`.
+An icon has one name, the same in both styles. In HTML and file names, write it with dashes. In JavaScript, write it in camelCase: remove each dash and make the next letter a capital.
+
+| Icon | JavaScript import | HTML |
+|---|---|---|
+| home | `home` | `data-seadragon-icon="home"` |
+| search | `search` | `data-seadragon-icon="search"` |
+| settings | `settings` | `data-seadragon-icon="settings"` |
+| trash | `trash` | `data-seadragon-icon="trash"` |
+| log-in | `logIn` | `data-seadragon-icon="log-in"` |
+| map-pin | `mapPin` | `data-seadragon-icon="map-pin"` |
+| file-check | `fileCheck` | `data-seadragon-icon="file-check"` |
+| user-lock | `userLock` | `data-seadragon-icon="user-lock"` |
+| bell-off | `bellOff` | `data-seadragon-icon="bell-off"` |
+| chart-bar | `chartBar` | `data-seadragon-icon="chart-bar"` |
+| arrow-right | `arrowRight` | `data-seadragon-icon="arrow-right"` |
+| letter-a-circle | `letterACircle` | `data-seadragon-icon="letter-a-circle"` |
+| number-5-square | `number5Square` | `data-seadragon-icon="number-5-square"` |
+
+Many icons also come in variants, named by their ending:
+
+| Variant | Endings | Example |
+|---|---|---|
+| Badge | `-add` `-remove` `-check` `-close` `-alert` `-up` `-down` `-left` `-right` `-search` `-heart` `-star` `-bolt` `-lock` | `cart-add` is `cartAdd` |
+| Off | `-off` | `camera-off` is `cameraOff` |
+| Circle or square | `-circle` `-square` | `euro-circle` is `euroCircle` |
+
+To find a name:
+
+- **In your editor**, put the cursor between the braces of `import { } from 'seadragon-icons/line-duotone'` and press Ctrl + Space. The types list every name.
+- **With pictures**, download this repository and open `preview.html`. It shows every icon and has a search box.
 
 ## Work on the icons
 
