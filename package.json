@@ -1,0 +1,42 @@
+{
+  "name": "seadragon-icons",
+  "version": "0.1.0",
+  "description": "2,135 duotone icons in two styles, bold and line. Plain SVG files, tree-shakable JavaScript imports, a script-tag version and TypeScript types. No dependencies.",
+  "keywords": ["icons", "svg", "icon-set", "duotone", "svg-icons", "vanilla-js", "javascript", "typescript", "design-system"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DesignReset/seadragon-icons.git"
+  },
+  "homepage": "https://github.com/DesignReset/seadragon-icons#readme",
+  "bugs": {
+    "url": "https://github.com/DesignReset/seadragon-icons/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/line-duotone.global.js",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./bold-duotone": {
+      "import": { "types": "./dist/bold-duotone.d.ts", "default": "./dist/bold-duotone.js" },
+      "require": { "types": "./dist/bold-duotone.d.cts", "default": "./dist/bold-duotone.cjs" }
+    },
+    "./line-duotone": {
+      "import": { "types": "./dist/line-duotone.d.ts", "default": "./dist/line-duotone.js" },
+      "require": { "types": "./dist/line-duotone.d.cts", "default": "./dist/line-duotone.cjs" }
+    },
+    "./icons/*.svg": "./icons/*.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "icons"],
+  "sideEffects": ["./dist/*.global.js"],
+  "scripts": {
+    "build": "node build.mjs && node build-package.mjs",
+    "prepublishOnly": "npm run build"
+  }
+}

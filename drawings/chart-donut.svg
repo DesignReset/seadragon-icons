@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <g opacity=".4">
+    <path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5H17a5 5 0 1 1-5-5z"/>
+  </g>
+  <path d="M14.5 2.8a9.5 9.5 0 0 1 6.7 6.7h-4.8a5 5 0 0 0-1.9-1.9z"/>
+</svg>

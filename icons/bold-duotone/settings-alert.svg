@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+  <g transform="scale(.74)">
+  <g opacity=".4">
+      <path d="M10.47 5.37L10.79 3.38L13.21 3.38L13.53 5.37L15.6 6.23L17.24 5.05L18.95 6.76L17.77 8.4L18.63 10.47L20.62 10.79L20.62 13.21L18.63 13.53L17.77 15.6L18.95 17.24L17.24 18.95L15.6 17.77L13.53 18.63L13.21 20.62L10.79 20.62L10.47 18.63L8.4 17.77L6.76 18.95L5.05 17.24L6.23 15.6L5.37 13.53L3.38 13.21L3.38 10.79L5.37 10.47L6.23 8.4L5.05 6.76L6.76 5.05L8.4 6.23Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <circle cx="12" cy="12" r="3.4"/>
+  </g>
+  <path d="M19.5 16.4v2.5M19.5 22v0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

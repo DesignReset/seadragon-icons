@@ -1,0 +1,13 @@
+node_modules/
+
+# Written by `npm run build`. Not in git, but published: package.json "files"
+# lists it, so run the build before `npm pack`.
+dist/
+
+*.tgz
+*.log
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db
