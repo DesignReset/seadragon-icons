@@ -46,7 +46,7 @@ const bold = styles['bold-duotone'].icons = new Map(files.map((n) => [n, styles[
 const lines = styles['line-duotone'].icons = new Map(files.map((n) => [n, styles['line-duotone'].drawing(n)]));
 const seen = new Set([...bold.values()].map(plain));
 // make(style) returns the icon in that style. Both styles get the same names.
-const add = (category, name, make) => {
+const add = (list, name, make) => {
   // The drawing wins, and nothing is added twice: arrow-up is already a
   // circle, so there is no arrow-up-circle.
   const first = make(styles['bold-duotone']);
@@ -54,27 +54,30 @@ const add = (category, name, make) => {
   seen.add(plain(first));
   bold.set(name, first);
   lines.set(name, make(styles['line-duotone']));
-  (categories[category] ??= []).push(name);
+  list.push(name);
 };
 const line = (d, { width }) => `  <path d="${d}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const inside = (name, { icons }) => icons.get(name).replace(/^<svg[^>]*>\s*|\s*<\/svg>$/g, '').replace(/^/gm, '  ');
 
-for (const base of bases) {
-  const category = Object.keys(categories).find((c) => categories[c].includes(base));
+// The preview lists these apart from the icons, under the icon they come from.
+const variants = {};
+for (const base of listed.filter((n) => bases.includes(n))) {
+  const list = variants[base] = [];
   for (const [badge, { line: l, fill }] of Object.entries(badges)) {
-    add(category, `${base}-${badge}`, (s) => wrap([
+    add(list, `${base}-${badge}`, (s) => wrap([
       // Lines get thicker first, so they still look the right width once scaled.
       `  <g transform="scale(.74)">\n${inside(base, s).replaceAll(`stroke-width="${s.width}"`, `stroke-width="${s.small}"`)}\n  </g>`,
       l && line(l, s), fill && `  <path d="${fill}"/>`,
     ].filter(Boolean).join('\n')));
   }
   // Off: the whole icon fades back and one solid line crosses it.
-  add(category, `${base}-off`, (s) => wrap(`  <g opacity="${s.faded}">\n${inside(base, s)}\n  </g>\n${line('M3.5 3.5l17 17', s)}`));
+  add(list, `${base}-off`, (s) => wrap(`  <g opacity="${s.faded}">\n${inside(base, s)}\n  </g>\n${line('M3.5 3.5l17 17', s)}`));
 }
 for (const [category, set] of Object.entries(symbols)) {
+  const list = categories[category] = [];
   for (const [name, d] of Object.entries(set)) {
     for (const [shape, markup] of Object.entries(shapes)) {
-      add(category, `${name}-${shape}`, (s) => wrap(`  <g opacity="${s.soft}">\n    ${s.width === 2 ? markup : markup.replace('/>', ' fill="none" stroke="currentColor" stroke-width="1.5"/>')}\n  </g>\n${line(d, s)}`));
+      add(list, `${name}-${shape}`, (s) => wrap(`  <g opacity="${s.soft}">\n    ${s.width === 2 ? markup : markup.replace('/>', ' fill="none" stroke="currentColor" stroke-width="1.5"/>')}\n  </g>\n${line(d, s)}`));
     }
   }
 }
@@ -86,13 +89,19 @@ for (const [style, { icons }] of Object.entries(styles)) {
 }
 
 const svg = (icons, name) => icons.get(name).replace(/>\s+</g, '><');
-const sections = Object.entries(categories).map(([title, names]) => `
+const part = (id, title, note, groups) => `
+  <div class="part" id="${id}">
+  <h2>${title} <small>${Object.values(groups).flat().length}</small></h2>
+  <p>${note}</p>${Object.entries(groups).map(([name, names]) => `
   <section>
-    <h2>${title} <small>${names.length}</small></h2>
+    <h3>${name} <small>${names.length}</small></h3>
     <div class="grid">${names.map((n) => `
       <button type="button" data-name="${n}">${svg(bold, n)}${svg(lines, n).replace('<svg', '<svg class="l"')}<span>${n}</span></button>`).join('')}
     </div>
-  </section>`).join('');
+  </section>`).join('')}
+  </div>`;
+const sections = part('icons', 'Icons', 'Every icon, by category.', categories)
+  + part('variants', 'Variants', 'Icons with a badge or an off line, grouped by the icon they come from.', variants);
 
 fs.writeFileSync(new URL('./preview.html', import.meta.url), `<!doctype html>
 <html lang="en">
@@ -119,8 +128,11 @@ fs.writeFileSync(new URL('./preview.html', import.meta.url), `<!doctype html>
   input[type=color] { width: 36px; height: 28px; padding: 0; border: 0; background: none; }
   input[type=range] { accent-color: var(--icon); }
   main { padding: 8px 24px 64px; }
-  section { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
-  h2 { margin: 24px 0 10px; font-size: 15px; } small { color: var(--muted); font-weight: 400; }
+  /* Only the variants wait to be drawn: a guessed height above them would throw off the jump link. */
+  #variants section { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+  .part { scroll-margin-top: var(--head, 0px); } .part + .part { margin-top: 48px; border-top: 1px solid var(--line); }
+  h2 { margin: 24px 0 0; font-size: 24px; } .part > p { margin: 0; color: var(--muted); }
+  h3 { margin: 24px 0 10px; font-size: 15px; } nav { display: flex; gap: 16px; } nav a { color: inherit; } small { color: var(--muted); font-weight: 400; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
   .grid button { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 104px; padding: 12px 4px; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
   .grid button:hover { border-color: var(--icon); }
@@ -134,6 +146,7 @@ fs.writeFileSync(new URL('./preview.html', import.meta.url), `<!doctype html>
 <body>
 <header>
   <h1>Seadragon icons <small>${bold.size} in each style</small></h1>
+  <nav><a href="#icons">Icons</a><a href="#variants">Variants</a></nav>
   <label>Style <select id="style"><option value="bold">Bold duotone</option><option value="line">Line duotone</option></select></label>
   <label>Size <input type="range" id="size" min="16" max="64" step="4" value="32"><output id="px">32px</output></label>
   <label>Stroke <input type="range" id="stroke" min="1" max="2" step="0.1" value="1.5"><output id="sw">1.5</output></label>
@@ -180,8 +193,11 @@ fs.writeFileSync(new URL('./preview.html', import.meta.url), `<!doctype html>
       s.querySelectorAll('button').forEach((b) => { b.hidden = !b.dataset.name.includes(q); if (!b.hidden) hits++; });
       s.hidden = !hits; shown += hits;
     });
+    document.querySelectorAll('.part').forEach((p) => { p.hidden = !p.querySelector('section:not([hidden])'); });
     $('none').hidden = shown > 0;
   };
+  // Jump links stop below the header, which wraps to more lines on narrow screens.
+  new ResizeObserver(([e]) => root.setProperty('--head', e.target.offsetHeight + 'px')).observe(document.querySelector('header'));
   // The clipboard API can be blocked (an embedded page, no permission), so
   // fall back to copying from a temporary textarea.
   async function copy(text) {
